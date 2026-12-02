@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitness Nation Gym | Kadarchowk</title>
+<style>
+:root{--bg:#090b10;--panel:#141923;--panel2:#1b2330;--red:#f04452;--gold:#f5bd4f;--text:#f5f7fb;--muted:#aab3c2;--line:#2b3545;--green:#35c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,93%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090b10ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:950;letter-spacing:.5px;font-size:1.12rem}.brand b{color:var(--red)}.navlinks{display:flex;gap:20px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:white}
+button,.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--red);color:white;font-weight:800;cursor:pointer}.btn.secondary,button.secondary{background:var(--panel2);border:1px solid var(--line)}button.small{padding:7px 10px;font-size:.82rem}.menu{display:none}
+.hero{padding:75px 0 68px;background:linear-gradient(90deg,#090b10 0%,#090b10df 45%,#090b1040 100%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85') center/cover}
+.eyebrow{color:var(--red);font-size:.78rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.98;margin:14px 0;letter-spacing:-2px}.hero h1 span{color:var(--red)}.hero p{max-width:590px;color:#d0d5df;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+section{padding:58px 0}.section-title{margin:0 0 22px;font-size:1.8rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card h3{margin:0 0 7px}.price{font-size:1.8rem;font-weight:900}.price small{font-size:.85rem;color:var(--muted);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:-24px;position:relative}.stat{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:12px}.stat strong{display:block;font-size:1.7rem}.stat span{color:var(--muted);font-size:.86rem}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{padding:18px;border:1px solid var(--line);background:var(--panel);border-radius:12px}.feature .ico{font-size:1.5rem}.feature h3{margin:8px 0 3px}.feature p{margin:0;color:var(--muted)}
+.admin{background:#0d1119;border-top:1px solid var(--line)}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:var(--panel2);border:1px solid var(--line);color:var(--muted)}.tab.active{background:var(--red);color:white;border-color:var(--red)}
+.panel{display:none}.panel.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:.84rem;margin-bottom:5px}input,select,textarea{width:100%;background:#0b0f16;border:1px solid var(--line);border-radius:8px;padding:12px;color:white;font:inherit}input:focus,select:focus{outline:1px solid var(--red)}.field.full{grid-column:1/-1}.checkline{display:flex;gap:9px;align-items:center;color:var(--muted)}.checkline input{width:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:720px;background:var(--panel)}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:.88rem}th{color:var(--muted);font-weight:700;background:#19202b}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:.76rem;font-weight:800}.paid{background:#123d30;color:#72e0b2}.due{background:#49202a;color:#ff9ca5}.notice{border:1px solid #5b4720;background:#241e12;color:#f7d58b;padding:13px;border-radius:9px;margin:12px 0}.success{color:var(--green)}.danger{color:#ff9ca5}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#10151e;padding:18px;flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.grid,.features{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid,.features,.formgrid{grid-template-columns:1fr}.hero{padding:58px 0}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:1.4rem}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#home">FITNESS <b>NATION</b> GYM</a>
+<button class="menu" id="menuBtn">☰</button>
+<div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#facilities">Facilities</a><a href="#plans">Fees</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div>
+<a class="btn" href="#contact">Join Now</a>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div class="eyebrow">Kadarchowk · Strength · Fitness · Community</div>
+<h1>BUILD YOUR<br><span>STRONGER</span> SELF.</h1>
+<p>Welcome to Fitness Nation Gym, Kadarchowk. Train with purpose, build healthy habits and make every month count.</p>
+<div class="hero-actions"><a class="btn" href="#contact">Enquiry / Join</a><a class="btn secondary" href="#plans">View Monthly Fees</a></div>
+</div></section>
+<div class="wrap stats">
+<div class="stat"><strong>₹500</strong><span>Personal trainer add-on / month</span></div>
+<div class="stat"><strong>Monthly</strong><span>Membership tracking</span></div>
+<div class="stat"><strong>Daily</strong><span>Attendance register</span></div>
+<div class="stat"><strong>Reminders</strong><span>Fee due alerts</span></div>
+</div>
+<section id="facilities"><div class="wrap"><div class="eyebrow">Train with confidence</div><h2 class="section-title">Gym Facilities</h2>
+<div class="features">
+<div class="feature"><div class="ico">🏋️</div><h3>Strength Training</h3><p>Equipment-based strength and fitness sessions.</p></div>
+<div class="feature"><div class="ico">🧑‍🏫</div><h3>Personal Trainer</h3><p>Optional personal training add-on at ₹500 per month.</p></div>
+<div class="feature"><div class="ico">📋</div><h3>Member Support</h3><p>Training guidance and a welcoming gym environment.</p></div>
+<div class="feature"><div class="ico">📅</div><h3>Monthly Membership</h3><p>Keep track of joining dates, fee due dates and payments.</p></div>
+<div class="feature"><div class="ico">✅</div><h3>Attendance</h3><p>Maintain a simple daily attendance record.</p></div>
+<div class="feature"><div class="ico">🔔</div><h3>Fee Reminders</h3><p>Admin dashboard reminders for upcoming and overdue fees.</p></div>
+</div></div></section>
+<section id="plans"><div class="wrap"><div class="eyebrow">Transparent pricing</div><h2 class="section-title">Monthly Fee Details</h2>
+<div class="grid">
+<div class="card"><h3>Gym Membership</h3><div class="price">₹500 <small>/ month</small></div><p class="muted">Monthly gym membership fee.</p></div>
+<div class="card"><h3>Personal Trainer</h3><div class="price">₹500 <small>/ month</small></div><p class="muted">Optional add-on charge, in addition to the gym membership fee.</p></div>
+<div class="card"><h3>Payment Tracking</h3><div class="price">Monthly</div><p class="muted">Record payment date and status. Due list appears in the admin area.</p></div>
+</div></div></section>
+<section id="contact"><div class="wrap"><div class="eyebrow">Visit or enquire</div><h2 class="section-title">Fitness Nation Gym — Kadarchowk</h2><div class="card"><p class="muted">For membership, personal training and fee details, contact the gym directly.</p><p><b>Location:</b> Kadarchowk</p><p><b>Gym membership:</b> ₹500 per month</p><p><b>Personal trainer:</b> ₹500 extra per month</p><p><b>Call:</b> <a href="tel:9027945495">90279 45495</a> · <a href="tel:8272870493">8272870493</a></p></div></div></section>
+<section class="admin" id="admin"><div class="wrap">
+<div class="admin-head"><div><div class="eyebrow">Gym owner tools</div><h2 class="section-title" style="margin:4px 0">Admin Dashboard</h2></div><span class="muted">Demo version · data saved in this browser</span></div>
+<div class="notice">Important: This starter dashboard stores data on this device/browser only. It is not yet connected to a shared online database, SMS or WhatsApp gateway. Do not use it as the only official member register until hosting and secure backup are configured.</div>
+<div class="stats" style="margin:15px 0 20px">
+<div class="stat"><strong id="totalMembers">0</strong><span>Total members</span></div><div class="stat"><strong id="paidCount">0</strong><span>Paid this month</span></div><div class="stat"><strong id="dueCount">0</strong><span>Fees due</span></div><div class="stat"><strong id="income">₹0</strong><span>Recorded this month</span></div>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="members">Members</button><button class="tab" data-tab="add">Add Member</button><button class="tab" data-tab="attendance">Attendance</button><button class="tab" data-tab="reminders">Fee Reminders</button><button class="tab" data-tab="settings">Settings</button>
+</div>
+<div class="panel active" id="members"><h3>Member Register</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Gym fee</th><th>Trainer</th><th>Due date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="memberRows"><tr><td colspan="7">No members added yet.</td></tr></tbody></table></div></div>
+<div class="panel" id="add"><h3 id="formTitle">Register New Member</h3><form id="memberForm"><input type="hidden" id="editId">
+<div class="formgrid">
+<div class="field"><label>Member full name *</label><input id="mName" required placeholder="Member name"></div>
+<div class="field"><label>Mobile number *</label><input id="mPhone" required inputmode="tel" placeholder="10-digit mobile number"></div>
+<div class="field"><label>Monthly gym fee (₹) *</label><input id="mFee" required type="number" min="0" value="500"></div>
+<div class="field"><label>Fee due day (1–28) *</label><input id="mDay" required type="number" min="1" max="28" value="5"></div>
+<div class="field"><label>Joining date</label><input id="mJoin" type="date"></div>
+<div class="field"><label>Payment status this month</label><select id="mStatus"><option value="Due">Due</option><option value="Paid">Paid</option></select></div>
+<div class="field full"><label class="checkline"><input id="mTrainer" type="checkbox"> Add personal trainer — ₹500/month</label></div>
+</div><div class="actions"><button type="submit">Save Member</button><button type="button" class="secondary" id="clearForm">Clear</button></div></form></div>
+<div class="panel" id="attendance"><h3>Mark Attendance</h3><div class="formgrid"><div class="field"><label>Member</label><select id="attendanceMember"></select></div><div class="field"><label>Date</label><input type="date" id="attendanceDate"></div></div><div class="actions"><button id="markAttendance">Mark Present</button></div><h3 style="margin-top:24px">Recent Attendance</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Member</th><th>Phone</th><th>Attendance</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="4">No attendance recorded.</td></tr></tbody></table></div></div>
+<div class="panel" id="reminders"><h3>Monthly Fee Reminder Centre</h3><p class="muted">Due members are listed here. Use the reminder button to open an SMS app with a prepared message (phone and messaging support depend on the device).</p><div class="actions"><button id="enableNotifications" class="secondary">Enable browser notifications</button><button id="checkReminders">Check due fees now</button></div><div id="reminderList" style="margin-top:16px"></div><div class="notice">Automatic reminders require the website to be set up with a secure backend and an SMS/WhatsApp provider. Browser notifications are only a local demo and may require the website to be open.</div></div>
+<div class="panel" id="settings"><h3>Gym Settings</h3><div class="formgrid"><div class="field"><label>Gym phone number</label><input id="gymPhone" value="90279 45495, 8272870493" placeholder="Enter gym contact number"></div><div class="field"><label>Gym address</label><input id="gymAddress" value="Kadarchowk"></div></div><div class="actions"><button id="saveSettings">Save Settings</button></div><p class="muted" id="settingsMsg"></p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><b>FITNESS NATION GYM</b> · KADARCHOWK<br>Train strong. Live well.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const key='fitnessNationGymV1';
+let db=JSON.parse(localStorage.getItem(key)||'{"members":[],"attendance":[],"settings":{"phone":"90279 45495, 8272870493","address":"Kadarchowk"}}');
+const save=()=>{localStorage.setItem(key,JSON.stringify(db));render()};
+const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const totalFee=m=>Number(m.fee||0)+(m.trainer?500:0);
+const currentDue=m=>{const now=new Date(),day=Math.min(Number(m.day||5),28);return new Date(now.getFullYear(),now.getMonth(),day)};
+function render(){
+ $('totalMembers').textContent=db.members.length;
+ const paid=db.members.filter(m=>m.status==='Paid'&&m.paidMonth===monthKey());
+ $('paidCount').textContent=paid.length;
+ const due=db.members.filter(m=>m.status!=='Paid'||m.paidMonth!==monthKey());
+ $('dueCount').textContent=due.length;
+ $('income').textContent=money(paid.reduce((s,m)=>s+totalFee(m),0));
+ $('memberRows').innerHTML=db.members.length?db.members.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.phone)}</td><td>${money(m.fee)}</td><td>${m.trainer?'Yes (+₹500)':'No'}</td><td>${m.day} of month</td><td><span class="status ${m.status==='Paid'&&m.paidMonth===monthKey()?'paid':'due'}">${m.status==='Paid'&&m.paidMonth===monthKey()?'Paid':'Due'}</span></td><td><button class="small" onclick="markPaid('${m.id}')">Mark paid</button> <button class="small secondary" onclick="editMember('${m.id}')">Edit</button> <button class="small secondary" onclick="removeMember('${m.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7">No members added yet.</td></tr>';
+ $('attendanceMember').innerHTML=db.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+ $('attendanceRows').innerHTML=db.attendance.length?[...db.attendance].reverse().slice(0,30).map(a=>{const m=db.members.find(x=>x.id===a.memberId);return `<tr><td>${a.date}</td><td>${m?esc(m.name):'Removed member'}</td><td>${m?esc(m.phone):'—'}</td><td>Present</td></tr>`}).join(''):'<tr><td colspan="4">No attendance recorded.</td></tr>';
+ renderReminders();
+ $('gymPhone').value=db.settings.phone||'';$('gymAddress').value=db.settings.address||'Kadarchowk';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderReminders(){
+ const due=db.members.filter(m=>m.status!=='Paid'||m.paidMonth!==monthKey());
+ $('reminderList').innerHTML=due.length?due.map(m=>`<div class="card" style="margin:10px 0"><b>${esc(m.name)}</b> · ${esc(m.phone)}<p class="muted">Total monthly fee: ${money(totalFee(m))} · Due day: ${m.day}</p><button class="small" onclick="sendReminder('${m.id}')">Prepare SMS reminder</button></div>`).join(''):'<p class="success">All registered members are marked paid for this month.</p>';
+}
+$('memberForm').addEventListener('submit',e=>{e.preventDefault();const id=$('editId').value;const old=db.members.find(m=>m.id===id);const m={id:id||String(Date.now()),name:$('mName').value.trim(),phone:$('mPhone').value.trim(),fee:Number($('mFee').value),day:Number($('mDay').value),join:$('mJoin').value,trainer:$('mTrainer').checked,status:$('mStatus').value,paidMonth:old?.paidMonth||($('mStatus').value==='Paid'?monthKey():'')};if(m.status==='Due')m.paidMonth='';if(old)db.members=db.members.map(x=>x.id===id?m:x);else db.members.push(m);e.target.reset();$('editId').value='';$('mFee').value=500;$('mDay').value=5;$('formTitle').textContent='Register New Member';save();activateTab('members')});
+function editMember(id){const m=db.members.find(x=>x.id===id);if(!m)return;$('editId').value=id;$('mName').value=m.name;$('mPhone').value=m.phone;$('mFee').value=m.fee;$('mDay').value=m.day;$('mJoin').value=m.join||'';$('mStatus').value=m.status;$('mTrainer').checked=m.trainer;$('formTitle').textContent='Edit Member';activateTab('add')}
+function removeMember(id){if(confirm('Delete this member?')){db.members=db.members.filter(m=>m.id!==id);save()}}
+function markPaid(id){const m=db.members.find(x=>x.id===id);if(!m)return;m.status='Paid';m.paidMonth=monthKey();save()}
+function sendReminder(id){const m=db.members.find(x=>x.id===id);if(!m)return;const msg=`Namaste ${m.name}, Fitness Nation Gym Kadarchowk ki ${monthKey()} mahine ki fees ${money(totalFee(m))} due hai. Kripya payment jama karein. Dhanyavaad.`;location.href='sms:'+encodeURIComponent(m.phone)+'?body='+encodeURIComponent(msg)}
+$('clearForm').onclick=()=>{$('memberForm').reset();$('editId').value='';$('mFee').value=500;$('mDay').value=5;$('formTitle').textContent='Register New Member'};
+$('markAttendance').onclick=()=>{const id=$('attendanceMember').value;if(!id)return alert('Pehle member add karein.');db.attendance.push({memberId:id,date:$('attendanceDate').value||new Date().toISOString().slice(0,10)});save()};
+$('attendanceDate').value=new Date().toISOString().slice(0,10);
+$('enableNotifications').onclick=async()=>{if(!('Notification'in window))return alert('Is browser mein notifications supported nahi hain.');const p=await Notification.requestPermission();alert(p==='granted'?'Browser notifications enabled.':'Notification permission not granted.')};
+$('checkReminders').onclick=()=>{const due=db.members.filter(m=>m.status!=='Paid'||m.paidMonth!==monthKey());if(!due.length){alert('Is month sabki fees paid mark hai.');return}if('Notification'in window&&Notification.permission==='granted'){new Notification('Fitness Nation Gym: Fees due',{body:due.length+' member(s) ki monthly fees due hai.'})}alert(due.length+' member(s) ki fees due hai. Neeche SMS reminder prepare kar sakte hain.');renderReminders()};
+$('saveSettings').onclick=()=>{db.settings={phone:$('gymPhone').value.trim(),address:$('gymAddress').value.trim()};save();$('settingsMsg').textContent='Settings saved on this browser.'};
+function activateTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>activateTab(b.dataset.tab));
+$('menuBtn').onclick=()=> $('navlinks').classList.toggle('open');
+render();
+</script>
+</body></html>
